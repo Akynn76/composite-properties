@@ -60,6 +60,8 @@ with st.form("prediction_form"):
         st.markdown("**Параметры нашивки**")
         angle = st.number_input("Угол нашивки (град)", min_value=0.0, format="%.1f")
         step = st.number_input("Шаг нашивки (мм)", min_value=0.0, format="%.2f")
+        # ДОБАВЛЕН ПРИЗНАК: Плотность нашивки
+        density = st.number_input("Плотность нашивки (г/м2)", min_value=0.0, format="%.2f")
         st.info("Модуль упругости при растяжении и прочность при растяжении будут рассчитаны автоматически")
     
     submitted = st.form_submit_button("Рассчитать свойства")
@@ -70,7 +72,7 @@ if submitted:
         st.error("Модели не загружены. Проверьте файлы в папке 'models'.")
     else:
         try:
-            # Подготовка данных  
+            # Подготовка данных (10 признаков)
             input_data = pd.DataFrame([{
                 'Соотношение матрица-наполнитель': matrix_ratio,
                 'Плотность, кг/м3': density_kg,
@@ -80,7 +82,8 @@ if submitted:
                 'Поверхностная плотность, г/м2': surface_density,
                 'Потребление смолы, г/м2': resin_consumption,
                 'Угол нашивки, град': angle,
-                'Шаг нашивки': step
+                'Шаг нашивки': step,
+                'Плотность нашивки': density  
             }])
             
             # Прогнозирование
